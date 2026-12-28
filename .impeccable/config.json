@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "client/public/explore/c.html"
+        ],
+        "createdAt": "2026-12-28T04:42:00.304Z",
+        "reason": "Pinned brief: PRODUCT.md and DESIGN.md specify the cream paper ground (#F6F1E7); direction C deliberately keeps it. Decided by Claude from the project docs, not user confirmed."
+      }
+    ]
+  }
+}

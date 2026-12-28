@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C · Print+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500..800&family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* Direction C — Print+.
+   Stays a newspaper, but drops the rail: the front page becomes rows, so there
+   is no column left to run dry. Typography does the work — Gloock for display,
+   Literata (drawn for long reading on screens) for body at a real reading size,
+   Archivo for labels and figures — with a drop cap, a capped measure, and
+   left-aligned phone text instead of justified rivers. */
+:root{--paper:#F6F1E7;--paper2:#EBE4D3;--ink:#1c1b19;--ink2:#46423b;--muted:#5C5347;--win:#245C3B;--loss:#8B1A1A;--navy-ink:var(--navy);--track:#e4dccb;--bar:var(--teal);--tick:var(--navy)}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.65 'Literata',Georgia,serif;font-optical-sizing:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.lab,.flag span,.score-sub,.result,.starter>span:first-child,.chip i,.p-name small,.ls,.st,.tabs,.d,.a-top span,.a-bot,.key,.dateline,.n-pitcher span,.o-med,.o-row,.otd-date,.who,.ed,.date,.sname{font-family:'Archivo',system-ui,sans-serif}
+.display,h1,h2,h3,.score-num,.matchup,.pct,.abbr,.val{font-family:'Gloock',Georgia,serif;font-weight:400}
+em{color:var(--navy)}
+
+/* masthead */
+.mast{padding-top:26px;text-align:center}
+.mast .rule{height:4px;background:var(--navy);margin-bottom:14px}
+.ed{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);border-block:1px solid var(--teal);padding:9px 20px}
+h1.brand{font-size:clamp(40px,11.5vw,72px);line-height:1;letter-spacing:-.01em;color:var(--navy);margin:14px 0 8px;text-wrap:balance}
+.date{font-size:13px;color:var(--muted)}
+h2.headline{font-size:clamp(32px,8vw,64px);line-height:1.04;letter-spacing:-.012em;color:var(--navy);margin:26px 0 4px;text-wrap:balance}
+
+.page{display:flex;flex-direction:column;gap:34px;padding:24px 0 20px}
+.sec{min-width:0}
+.flag{border-top:2px solid var(--navy);margin-bottom:14px}
+.flag span{display:block;padding-top:8px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy)}
+
+/* score */
+.sec.score{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
+.score-num{display:flex;align-items:baseline;font-size:clamp(76px,21vw,112px);line-height:.88;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.score-num .dash{color:var(--muted);padding:0 .03em}
+.score-sub{font-size:13px;color:var(--ink2);margin-top:10px}
+.result{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:5px 11px 5px 9px}
+.result.win{background:var(--win)}.result.loss{background:var(--loss)}
+.score-meta{font-size:15px;color:var(--muted);display:grid;gap:1px;min-width:0;padding-top:6px;font-family:'Archivo',sans-serif}
+.opp{font:400 22px/1.1 'Gloock',serif;color:var(--ink)}
+.starter{margin-top:10px;padding-top:10px;border-top:1px solid var(--paper2);color:var(--ink2)}
+.starter>span:first-child{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.starter .sl{display:block;font-variant-numeric:tabular-nums}
+.ls-wrap{grid-column:1/-1;overflow-x:auto;margin-top:10px;padding-top:12px;border-top:1px solid var(--navy)}
+.ls{min-width:330px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.ls th{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal);padding:0 0 6px}
+.ls th[scope=row]{text-align:left;font:700 15px 'Archivo';color:var(--ink2);padding:6px 4px 6px 0}
+.ls tr.me th[scope=row]{color:var(--navy);font:400 17px 'Gloock'}
+.ls tbody tr{border-top:1px solid var(--paper2)}
+.ls td{padding:6px 0}.ls td.on{font-weight:700;color:var(--navy)}.ls td.z,.ls td.x{color:var(--muted)}
+.ls .first{border-left:1px solid var(--navy);padding-left:8px}.ls td.tot{color:var(--ink2)}
+.ls td.tot.first{font:400 18px 'Gloock';color:var(--navy)}
+
+/* recap — a real measure, a real drop cap, no justification */
+.prose{max-width:64ch;text-wrap:pretty;hyphens:manual}.prose+.prose{margin-top:14px}
+.recap .prose{font-size:19px;line-height:1.7}
+.recap .prose::first-letter{font:400 4.1em/.78 'Gloock',serif;float:left;color:var(--navy);padding:.07em .05em 0 0}
+
+.plate-list{list-style:none}
+.plate-list li{padding:13px 0;border-top:1px solid var(--paper2)}
+.plate-list li:first-child{border-top:0;padding-top:0}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.p-name{font:700 19px/1.2 'Literata',serif;color:var(--navy)}
+.p-name small{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);margin-left:6px}
+.chips{display:flex;gap:4px}
+.chip{border:1px solid var(--navy);padding:2px 8px 3px;text-align:center;min-width:42px}
+.chip b{display:block;font:700 16px/1.15 'Archivo';color:var(--navy)}
+.chip i{font-size:12px;font-style:normal;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+.p-note{margin-top:6px;font-size:16px;color:var(--ink2);font-style:italic;max-width:58ch}
+
+.pitch-grid{display:grid;gap:22px}
+.arsenal ol{list-style:none;display:grid;gap:13px}
+.a-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.a-top b{font:700 15px 'Archivo';color:var(--navy)}.a-top span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.a-bot{font-size:13px;color:var(--ink2);margin-top:6px;font-variant-numeric:tabular-nums}.a-bot b{color:var(--navy)}
+.arsenal .d{color:var(--teal)}
+.key{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;padding-top:10px;border-top:1px solid var(--paper2)}
+.kt{width:2px;height:15px;background:var(--navy);flex:none;margin-top:2px}
+
+.hl-link{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--navy);color:var(--navy);text-decoration:none;min-height:60px}
+.hl-link svg{flex:none;width:28px;height:28px}.hl-link b{display:block;font:400 22px/1.1 'Gloock',serif}.hl-link small{display:block;font:500 13px 'Archivo';color:var(--muted);margin-top:3px}
+.video{position:relative;padding-top:56.25%;border:1px solid var(--navy);background:var(--navy)}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.stat-box{background:var(--navy);color:#fff;padding:20px 22px 24px}
+.stat-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.abbr{font-size:34px;line-height:1;color:var(--paper)}.sname{font-size:15px;color:var(--lteal)}
+.stat-val{margin:12px 0 14px;padding-bottom:14px;border-bottom:1px solid rgb(255 255 255/.22);display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.val{font-size:clamp(54px,14vw,80px);line-height:.95;color:var(--paper)}
+.who{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lteal)}
+.stat-def,.stat-today{font-size:16px;line-height:1.65;color:#e6e9ee}
+.aside{border:1px solid var(--lteal);padding:11px 14px;margin:14px 0;font-style:italic;color:var(--lteal);font-size:15.5px}
+.stat em{color:#fff}
+
+.otd .flag{margin-bottom:0}
+.otd-box{background:var(--paper2);padding:22px 22px 26px;border-bottom:1px solid var(--navy);display:grid;gap:6px;margin-top:0}
+.otd-date{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.otd-box h3{font-size:clamp(26px,6vw,38px);line-height:1.1;color:var(--navy);text-wrap:balance}
+.otd-box p{font-size:17px;color:var(--ink);max-width:68ch}
+
+.tabs{border-bottom:1px solid var(--paper2);margin:-2px 0 6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tabs button{padding:0 16px 0 0;margin-right:8px}
+.st{font-size:14.5px}.st th{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);padding:8px 4px 7px;text-align:left;border-bottom:1px solid var(--navy)}
+.st .n{text-align:right}.st .c{text-align:center}
+.st td{padding:9px 4px;border-bottom:1px solid var(--paper2);font-variant-numeric:tabular-nums}
+.st tr.me td{background:color-mix(in oklab,var(--navy) 7%,var(--paper));font-weight:700;color:var(--navy)}
+.rk{width:22px;color:var(--muted)}.gb{color:var(--muted)}
+.cutline td{padding:3px 4px 5px;border:0}
+.cutline span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}.cutline span::after{content:"";flex:1;height:1px;background:var(--teal)}
+.trend{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.tr-rec{font-size:12px;color:var(--muted)}.tr-st{font-size:12px;font-weight:700;color:var(--ink2)}.tr-flat{color:var(--muted)}
+
+.dateline{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.matchup{font-size:32px;line-height:1.05;color:var(--navy)}
+.n-opp{font-size:16px;color:var(--ink2);margin-top:6px}.n-venue{font:400 14px 'Archivo';color:var(--muted)}
+.n-pitcher{margin-top:10px;padding-top:10px;border-top:1px solid var(--paper2);font-size:15px;color:var(--ink2)}.n-pitcher span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.o-fig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.pct{font-size:52px;line-height:1;color:var(--navy)}.o-sub{font-size:15px;color:var(--ink2)}
+.o-spark{margin-top:12px;color:var(--navy)}.o-row{display:flex;justify-content:space-between;margin-top:6px;padding-top:6px;border-top:1px solid var(--paper2);font-size:13px;color:var(--muted)}
+.o-row .d{color:var(--win)}.o-row .d.down{color:var(--loss)}
+.o-med{margin-top:10px;font-size:14px;color:var(--muted)}.o-med span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}.o-med b{color:var(--navy)}
+
+@media(min-width:900px){
+ .wrap{padding:0 28px}
+ .page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px 40px;align-items:start;padding-top:30px}
+ /* No rail. Two reading columns (score + plate | recap + pitching), then every
+    later block runs the full width, so there is never a column left to run dry (F1). */
+ .sec.score{grid-column:1/6;grid-row:1}
+ .recap{grid-column:6/13;grid-row:1}
+ .plate{grid-column:1/6;grid-row:2}.pitching{grid-column:6/13;grid-row:2}
+ .stat{grid-column:1/-1;grid-row:3}
+ .highlights{grid-column:1/-1;grid-row:4}
+ .standings{grid-column:1/5;grid-row:5}.next{grid-column:5/9;grid-row:5}.odds{grid-column:9/13;grid-row:5}
+ .otd{grid-column:1/-1;grid-row:6}
+ .otd-box{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}
+ .otd-box .otd-date,.otd-box h3{grid-column:1}.otd-box p{grid-column:2;grid-row:1/3}
+ .stat-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start;padding:26px 30px 30px}
+ .stat-head{grid-column:1;grid-row:1}.stat-val{grid-column:1;grid-row:2/4;border-bottom:0}
+ .stat-def{grid-column:2;grid-row:1}.aside{grid-column:2;grid-row:2;margin:14px 0 0}.stat-today{grid-column:2;grid-row:3;margin-top:14px}
+ .val{font-size:96px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { boot } from './lib.js';
+boot({ id: 'c', assemble: (m, C) => `
+<div class="wrap">
+  <header class="mast"><div class="rule"></div><span class="ed">${m.team.edition}</span>
+    <h1 class="brand">${m.team.brandTitle}</h1>
+    <div class="date">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div></header>
+  <h2 class="headline">${m.headline}</h2>
+  <main class="page">${C.score(m)}${C.recap(m)}${C.plate(m)}${C.pitching(m)}${C.highlights(m)}${C.stat(m)}${C.otd(m)}${C.standings(m)}${C.next(m)}${C.odds(m)}</main>
+</div>` });
+</script>
+</body>
+</html>
