@@ -1,0 +1,635 @@
+{
+  "generatedAt": "2026-09-15T12:00:00.000Z",
+  "teamId": 136,
+  "teamName": "Seattle Mariners",
+  "teamAbbr": "SEA",
+  "brandTitle": "The M's Minute",
+  "divisionName": "AL West",
+  "lastGame": {
+    "gamePk": 0,
+    "date": "2026-09-14",
+    "teamSide": "home",
+    "teamScore": 6,
+    "opponentScore": 3,
+    "opponentName": "Texas Rangers",
+    "opponentAbbr": "TEX",
+    "venue": "T-Mobile Park",
+    "win": true,
+    "lineScore": {
+      "teamIsHome": true,
+      "innings": [
+        {
+          "num": 1,
+          "team": 0,
+          "opponent": 1
+        },
+        {
+          "num": 2,
+          "team": 0,
+          "opponent": 0
+        },
+        {
+          "num": 3,
+          "team": 3,
+          "opponent": 0
+        },
+        {
+          "num": 4,
+          "team": 0,
+          "opponent": 0
+        },
+        {
+          "num": 5,
+          "team": 1,
+          "opponent": 0
+        },
+        {
+          "num": 6,
+          "team": 2,
+          "opponent": 2
+        },
+        {
+          "num": 7,
+          "team": 0,
+          "opponent": 0
+        },
+        {
+          "num": 8,
+          "team": 0,
+          "opponent": 0
+        },
+        {
+          "num": 9,
+          "team": null,
+          "opponent": 0
+        }
+      ],
+      "team": {
+        "runs": 6,
+        "hits": 9,
+        "errors": 0
+      },
+      "opponent": {
+        "runs": 3,
+        "hits": 6,
+        "errors": 1
+      }
+    }
+  },
+  "boxScore": {
+    "offense": [
+      {
+        "name": "Marcus Delgado",
+        "position": "CF",
+        "atBats": 4,
+        "hits": 3,
+        "homeRuns": 1,
+        "rbi": 3,
+        "runs": 2
+      },
+      {
+        "name": "Tomás Ibarra",
+        "position": "SS",
+        "atBats": 4,
+        "hits": 2,
+        "homeRuns": 0,
+        "rbi": 1,
+        "runs": 1
+      },
+      {
+        "name": "Jake Whitlock",
+        "position": "1B",
+        "atBats": 3,
+        "hits": 1,
+        "homeRuns": 1,
+        "rbi": 2,
+        "runs": 1
+      },
+      {
+        "name": "Eli Navarro",
+        "position": "DH",
+        "atBats": 4,
+        "hits": 1,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 1
+      },
+      {
+        "name": "Danny Okafor",
+        "position": "RF",
+        "atBats": 3,
+        "hits": 1,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 1
+      }
+    ],
+    "startingPitcher": {
+      "id": 1,
+      "name": "Callum Reyes",
+      "inningsPitched": "7.0",
+      "strikeOuts": 8,
+      "earnedRuns": 2,
+      "hits": 5,
+      "walks": 1
+    },
+    "relievers": [],
+    "lineup": [
+      {
+        "order": 1,
+        "name": "Tomás Ibarra",
+        "position": "SS",
+        "atBats": 4,
+        "hits": 2,
+        "homeRuns": 0,
+        "rbi": 1,
+        "runs": 1
+      },
+      {
+        "order": 2,
+        "name": "Danny Okafor",
+        "position": "RF",
+        "atBats": 3,
+        "hits": 1,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 1
+      },
+      {
+        "order": 3,
+        "name": "Marcus Delgado",
+        "position": "CF",
+        "atBats": 4,
+        "hits": 3,
+        "homeRuns": 1,
+        "rbi": 3,
+        "runs": 2
+      },
+      {
+        "order": 4,
+        "name": "Jake Whitlock",
+        "position": "1B",
+        "atBats": 3,
+        "hits": 1,
+        "homeRuns": 1,
+        "rbi": 2,
+        "runs": 1
+      },
+      {
+        "order": 5,
+        "name": "Eli Navarro",
+        "position": "DH",
+        "atBats": 4,
+        "hits": 1,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 1
+      },
+      {
+        "order": 6,
+        "name": "Ben Marquez",
+        "position": "3B",
+        "atBats": 4,
+        "hits": 0,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 0
+      },
+      {
+        "order": 7,
+        "name": "Sol Haddad",
+        "position": "LF",
+        "atBats": 3,
+        "hits": 0,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 0
+      },
+      {
+        "order": 8,
+        "name": "Cole Prentiss",
+        "position": "C",
+        "atBats": 3,
+        "hits": 1,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 0
+      },
+      {
+        "order": 9,
+        "name": "Nico Vance",
+        "position": "2B",
+        "atBats": 2,
+        "hits": 0,
+        "homeRuns": 0,
+        "rbi": 0,
+        "runs": 0
+      }
+    ]
+  },
+  "standings": [
+    {
+      "teamId": 117,
+      "team": "Houston Astros",
+      "wins": 88,
+      "losses": 62,
+      "pct": ".587",
+      "gb": "-",
+      "divisionRank": 1
+    },
+    {
+      "teamId": 136,
+      "team": "Seattle Mariners",
+      "wins": 84,
+      "losses": 66,
+      "pct": ".560",
+      "gb": "4.0",
+      "divisionRank": 2
+    },
+    {
+      "teamId": 140,
+      "team": "Texas Rangers",
+      "wins": 77,
+      "losses": 73,
+      "pct": ".513",
+      "gb": "11.0",
+      "divisionRank": 3
+    },
+    {
+      "teamId": 108,
+      "team": "Los Angeles Angels",
+      "wins": 68,
+      "losses": 82,
+      "pct": ".453",
+      "gb": "20.0",
+      "divisionRank": 4
+    },
+    {
+      "teamId": 133,
+      "team": "Athletics",
+      "wins": 63,
+      "losses": 87,
+      "pct": ".420",
+      "gb": "25.0",
+      "divisionRank": 5
+    }
+  ],
+  "wildCard": [
+    {
+      "teamId": 141,
+      "team": "Toronto Blue Jays",
+      "abbr": "TOR",
+      "wins": 86,
+      "losses": 64,
+      "pct": ".573",
+      "wildCardRank": 1,
+      "inSpot": true,
+      "gb": "+3.0",
+      "trend": {
+        "tier": 3,
+        "wins": 9,
+        "losses": 1,
+        "games": 10,
+        "streakType": "wins",
+        "streakNumber": 6
+      }
+    },
+    {
+      "teamId": 136,
+      "team": "Seattle Mariners",
+      "abbr": "SEA",
+      "wins": 84,
+      "losses": 66,
+      "pct": ".560",
+      "wildCardRank": 2,
+      "inSpot": true,
+      "gb": "+2.0",
+      "trend": {
+        "tier": 2,
+        "wins": 7,
+        "losses": 3,
+        "games": 10,
+        "streakType": "wins",
+        "streakNumber": 3
+      }
+    },
+    {
+      "teamId": 111,
+      "team": "Boston Red Sox",
+      "abbr": "BOS",
+      "wins": 83,
+      "losses": 67,
+      "pct": ".553",
+      "wildCardRank": 3,
+      "inSpot": true,
+      "gb": "+1.0",
+      "trend": {
+        "tier": 0,
+        "wins": 5,
+        "losses": 5,
+        "games": 10,
+        "streakType": "losses",
+        "streakNumber": 1
+      }
+    },
+    {
+      "teamId": 142,
+      "team": "Minnesota Twins",
+      "abbr": "MIN",
+      "wins": 81,
+      "losses": 69,
+      "pct": ".540",
+      "wildCardRank": 4,
+      "inSpot": false,
+      "gb": "2.0",
+      "trend": {
+        "tier": -2,
+        "wins": 3,
+        "losses": 7,
+        "games": 10,
+        "streakType": "losses",
+        "streakNumber": 4
+      }
+    },
+    {
+      "teamId": 116,
+      "team": "Detroit Tigers",
+      "abbr": "DET",
+      "wins": 79,
+      "losses": 71,
+      "pct": ".527",
+      "wildCardRank": 5,
+      "inSpot": false,
+      "gb": "4.0",
+      "trend": {
+        "tier": 1,
+        "wins": 6,
+        "losses": 4,
+        "games": 10,
+        "streakType": "wins",
+        "streakNumber": 2
+      }
+    },
+    {
+      "teamId": 140,
+      "team": "Texas Rangers",
+      "abbr": "TEX",
+      "wins": 77,
+      "losses": 73,
+      "pct": ".513",
+      "wildCardRank": 6,
+      "inSpot": false,
+      "gb": "6.0",
+      "trend": {
+        "tier": -3,
+        "wins": 2,
+        "losses": 8,
+        "games": 10,
+        "streakType": "losses",
+        "streakNumber": 5
+      }
+    },
+    {
+      "teamId": 110,
+      "team": "Baltimore Orioles",
+      "abbr": "BAL",
+      "wins": 75,
+      "losses": 75,
+      "pct": ".500",
+      "wildCardRank": 7,
+      "inSpot": false,
+      "gb": "8.0",
+      "trend": null
+    }
+  ],
+  "nextGame": {
+    "date": "2026-09-15",
+    "gameTime": "7:10 PM PT",
+    "opponentName": "Texas Rangers",
+    "opponentAbbr": "TEX",
+    "venue": "T-Mobile Park",
+    "probablePitcher": "Owen Brandt"
+  },
+  "headline": "Delgado's three-run homer powers Seattle past Texas",
+  "narrative": "Texas struck first, pushing across a run in the opening inning before <em>Callum Reyes</em> settled in. Seattle answered in the third, when <em>Marcus Delgado</em> turned on a fastball for a three-run homer that put the Mariners ahead for good. A <em>Jake Whitlock</em> solo shot in the fifth stretched the margin, and the Rangers pulled within a run only briefly after a two-run sixth. Seattle added two more in the bottom of that inning and the bullpen closed it out, 6–3, without the home side needing to bat in the ninth.",
+  "playerNotes": [
+    {
+      "name": "Marcus Delgado",
+      "note": "Marcus Delgado supplied the decisive swing, a three-run homer in the third, and added two more hits."
+    },
+    {
+      "name": "Tomás Ibarra",
+      "note": "Tomás Ibarra reached twice and drove in a run, keeping traffic on the bases all night."
+    },
+    {
+      "name": "Jake Whitlock",
+      "note": "Jake Whitlock's fifth-inning solo homer was the insurance run Seattle leaned on."
+    },
+    {
+      "name": "Eli Navarro",
+      "note": "Eli Navarro scored once but otherwise had a quiet night from the designated hitter spot."
+    },
+    {
+      "name": "Danny Okafor",
+      "note": "Danny Okafor singled and scored, one of three Mariners to cross the plate in the sixth."
+    }
+  ],
+  "pitching": {
+    "starter": "<em>Callum Reyes</em> worked seven innings, allowing two earned runs on five hits with eight strikeouts and a single walk. His slider did most of the damage, generating a handful of swings and misses after the opening-inning run.",
+    "bullpen": "Two relievers covered the final two innings without allowing a runner past second. <em>Nate Calloway</em> handled the eighth and <em>Rob Pettibone</em> finished the ninth to seal it.",
+    "arsenal": {
+      "totalPitches": 98,
+      "hasSeasonMix": true,
+      "pitches": [
+        {
+          "code": "FF",
+          "name": "Four-Seam Fastball",
+          "count": 38,
+          "gamePct": 39,
+          "avgVelo": 95.2,
+          "maxVelo": 97.1,
+          "whiffs": 4,
+          "seasonPct": 43,
+          "deltaPts": -4
+        },
+        {
+          "code": "SL",
+          "name": "Slider",
+          "count": 29,
+          "gamePct": 30,
+          "avgVelo": 86.4,
+          "maxVelo": 88.0,
+          "whiffs": 7,
+          "seasonPct": 24,
+          "deltaPts": 6
+        },
+        {
+          "code": "CH",
+          "name": "Changeup",
+          "count": 18,
+          "gamePct": 18,
+          "avgVelo": 88.1,
+          "maxVelo": 89.6,
+          "whiffs": 3,
+          "seasonPct": 19,
+          "deltaPts": -1
+        },
+        {
+          "code": "CU",
+          "name": "Curveball",
+          "count": 13,
+          "gamePct": 13,
+          "avgVelo": 79.3,
+          "maxVelo": 81.0,
+          "whiffs": 1,
+          "seasonPct": 14,
+          "deltaPts": -1
+        }
+      ]
+    }
+  },
+  "statOfGame": {
+    "statName": "Isolated Power",
+    "abbr": "ISO",
+    "player": "Marcus Delgado",
+    "value": "1.000",
+    "leagueContext": "League average ISO sits around .150; anything above .250 over a season marks a true power hitter.",
+    "definition": "Isolated Power (ISO) measures raw power by subtracting batting average from slugging percentage, so it counts only the extra bases a hitter earns beyond singles.",
+    "todayContext": "Delgado went 3-for-4 with a home run, for a slugging percentage of 1.750 against a .750 average, an ISO of 1.000 on the night."
+  },
+  "onThisDay": {
+    "monthDay": "09-15",
+    "year": 1995,
+    "headline": "Placeholder: a franchise moment goes here",
+    "story": "This is mock copy standing in for a curated, web-verified franchise moment. In production it is a short, pre-written paragraph in the site voice that explains what happened on this calendar date and why it mattered to the club and its fans."
+  },
+  "titleOdds": {
+    "impliedProb": 0.087,
+    "medianOdds": 950,
+    "bookmakerCount": 9
+  },
+  "titleOddsTrend": [
+    {
+      "date": "2026-08-16",
+      "implied_prob": 0.061
+    },
+    {
+      "date": "2026-08-17",
+      "implied_prob": 0.06
+    },
+    {
+      "date": "2026-08-18",
+      "implied_prob": 0.062
+    },
+    {
+      "date": "2026-08-19",
+      "implied_prob": 0.064
+    },
+    {
+      "date": "2026-08-20",
+      "implied_prob": 0.063
+    },
+    {
+      "date": "2026-08-21",
+      "implied_prob": 0.066
+    },
+    {
+      "date": "2026-08-22",
+      "implied_prob": 0.068
+    },
+    {
+      "date": "2026-08-23",
+      "implied_prob": 0.067
+    },
+    {
+      "date": "2026-08-24",
+      "implied_prob": 0.07
+    },
+    {
+      "date": "2026-08-25",
+      "implied_prob": 0.069
+    },
+    {
+      "date": "2026-08-26",
+      "implied_prob": 0.071
+    },
+    {
+      "date": "2026-08-27",
+      "implied_prob": 0.073
+    },
+    {
+      "date": "2026-08-28",
+      "implied_prob": 0.072
+    },
+    {
+      "date": "2026-08-29",
+      "implied_prob": 0.07
+    },
+    {
+      "date": "2026-08-30",
+      "implied_prob": 0.074
+    },
+    {
+      "date": "2026-08-31",
+      "implied_prob": 0.076
+    },
+    {
+      "date": "2026-09-01",
+      "implied_prob": 0.075
+    },
+    {
+      "date": "2026-09-02",
+      "implied_prob": 0.078
+    },
+    {
+      "date": "2026-09-03",
+      "implied_prob": 0.077
+    },
+    {
+      "date": "2026-09-04",
+      "implied_prob": 0.08
+    },
+    {
+      "date": "2026-09-05",
+      "implied_prob": 0.079
+    },
+    {
+      "date": "2026-09-06",
+      "implied_prob": 0.081
+    },
+    {
+      "date": "2026-09-07",
+      "implied_prob": 0.083
+    },
+    {
+      "date": "2026-09-08",
+      "implied_prob": 0.082
+    },
+    {
+      "date": "2026-09-09",
+      "implied_prob": 0.084
+    },
+    {
+      "date": "2026-09-10",
+      "implied_prob": 0.083
+    },
+    {
+      "date": "2026-09-11",
+      "implied_prob": 0.085
+    },
+    {
+      "date": "2026-09-12",
+      "implied_prob": 0.086
+    },
+    {
+      "date": "2026-09-13",
+      "implied_prob": 0.085
+    },
+    {
+      "date": "2026-09-14",
+      "implied_prob": 0.087
+    }
+  ],
+  "ytVideoId": null,
+  "verification": []
+}
