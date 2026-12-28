@@ -59,7 +59,7 @@ function normalize(r, team) {
   const g = r.lastGame;
   return {
     team, abbr: r.teamAbbr, teamName: r.teamName, teamId: r.teamId, divisionName: r.divisionName,
-    headline: r.headline, narrative: r.narrative, yt: r.ytVideoId,
+    headline: r.headline, narrative: r.narrative, yt: r.ytVideoId || new URLSearchParams(location.search).get('yt'),
     g: {
       mScore: g.teamScore, oScore: g.opponentScore, oppAbbr: g.opponentAbbr, oppName: g.opponentName, venue: g.venue,
       date: fmtDay(g.date, { weekday: 'long', month: 'long', day: 'numeric' }), won: g.win, ls: g.lineScore ?? null,
@@ -69,6 +69,7 @@ function normalize(r, team) {
       name: b.name, pos: b.position, note: noteFor(b.name),
       stats: [{ v: `${b.hits}/${b.atBats}`, l: 'H/AB' }, ...(b.homeRuns > 0 ? [{ v: b.homeRuns, l: 'HR' }] : []), ...(b.rbi > 0 ? [{ v: b.rbi, l: 'RBI' }] : [])].slice(0, 3),
     })),
+    lineup: (r.boxScore.lineup ?? []).map(b => ({ order: b.order, name: b.name, pos: b.position, ab: b.atBats, h: b.hits, hr: b.homeRuns, rbi: b.rbi, r: b.runs })),
     pitching: r.pitching, onThisDay: r.onThisDay, stat: r.statOfGame, odds: r.titleOdds, trend: r.titleOddsTrend ?? [],
     standings: [...r.standings].sort((a, b) => a.divisionRank - b.divisionRank).map(x => ({ name: x.team, isM: x.teamId === r.teamId, w: x.wins, l: x.losses, gb: x.gb })),
     wildCard: (r.wildCard ?? []).map(x => ({ name: x.team, isM: x.teamId === r.teamId, w: x.wins, l: x.losses, gb: x.gb, rank: x.wildCardRank, trend: x.trend ?? null })),
@@ -134,7 +135,9 @@ export const C = {
       `<tr class="${r.me ? 'me' : ''}"><th scope="row">${esc(r.abbr)}</th>${r.cells.map(v => `<td class="${v == null ? 'x' : v > 0 ? 'on' : 'z'}">${v == null ? 'x' : v}</td>`).join('')}<td class="tot first">${r.runs ?? '—'}</td><td class="tot">${r.hits ?? '—'}</td><td class="tot">${r.errors ?? '—'}</td></tr>`).join('')}</tbody></table></div>`;
   },
 
-  recap: m => C.sec('recap', 'Recap', `<p class="prose">${emHtml(m.narrative)}</p>`),
+  recap: (m, side) => C.sec('recap', 'Recap', side
+    ? `<div class="recap-grid"><p class="prose">${emHtml(m.narrative)}</p><div class="recap-side">${side}</div></div>`
+    : `<p class="prose">${emHtml(m.narrative)}</p>`),
 
   plate: m => C.sec('plate', 'At the Plate', `<ul class="plate-list">${m.offense.map(p => `<li><div class="p-head"><span class="p-name">${esc(p.name)} <small>${esc(p.pos)}</small></span><span class="chips">${p.stats.map(s => `<span class="chip"><b>${esc(s.v)}</b><i>${s.l}</i></span>`).join('')}</span></div>${p.note ? `<p class="p-note">${emHtml(p.note)}</p>` : ''}</li>`).join('')}</ul>`),
 
@@ -150,12 +153,12 @@ export const C = {
   },
 
   // F10 rides along: no video id means a compact link, not a 300px empty slab.
-  highlights(m) {
+  highlights(m, bodyOnly) {
     const q = encodeURIComponent(`${m.teamName} ${m.g.oppName} highlights`);
     const body = m.yt
       ? `<div class="video"><iframe src="https://www.youtube.com/embed/${esc(m.yt)}?rel=0&modestbranding=1" title="Game highlights" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe></div>`
       : `<a class="hl-link" href="https://www.youtube.com/@MLB/search?query=${q}" target="_blank" rel="noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/><path d="M9.5 7.5v9l7-4.5z" fill="currentColor"/></svg><span><b>Watch the highlights</b><small>Official MLB channel on YouTube</small></span></a>`;
-    return C.sec('highlights', 'Game Highlights', body);
+    return bodyOnly ? body : C.sec('highlights', 'Game Highlights', body);
   },
 
   stat(m) {

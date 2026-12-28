@@ -110,6 +110,7 @@ h2.headline{font:800 var(--fs-headline)/1.02 var(--disp);letter-spacing:.003em;c
 .prose{max-width:62ch;text-wrap:pretty;line-height:1.62}.prose+.prose{margin-top:14px}
 .recap .prose{font-size:var(--fs-lede);line-height:1.58;color:#fff;font-weight:400}
 .recap .prose em{color:var(--hi)}
+.recap-grid{display:grid;gap:20px}
 
 /* 5 · people: Barlow, ordinary case. Position and stats are labels beside them. */
 .plate-list{list-style:none}
@@ -183,21 +184,16 @@ h2.headline{font:800 var(--fs-headline)/1.02 var(--disp);letter-spacing:.003em;c
 .o-row .d{color:var(--win)}.o-row .d.down{color:var(--loss)}
 .o-med{margin-top:10px;font-size:var(--fs-meta);color:var(--dim)}.o-med span{color:var(--hi)}.o-med b{color:#fff;font-weight:700}
 
-.jump{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 2px;scrollbar-width:none}
-.jump a,.jump button,.league-btn{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx);text-decoration:none;cursor:pointer;font:700 var(--fs-label)/1 var(--text);letter-spacing:var(--tr-label);text-transform:uppercase}
-.jump .primary,.league-btn{background:var(--s1);color:#fff;border-color:var(--hi)}
-.jump a:focus-visible,.jump button:focus-visible,.league-btn:focus-visible,.sheet button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.league-btn svg{width:16px;height:16px;color:var(--hi)}
-.mast-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 
-/* League sheet: standings, next game and odds sit one tap away */
-.sheet{border:1px solid var(--line);background:var(--bg);color:var(--tx);padding:0;width:100%;max-width:100%;height:100%;max-height:100dvh;margin:0;overflow:auto;overscroll-behavior:contain}
-.sheet::backdrop{background:rgb(0 0 0/.65)}
-.sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
-.sheet-bar h2{font:800 var(--fs-subhead)/1 var(--disp);text-transform:uppercase;letter-spacing:var(--tr-caps);font-size:26px}
-.sheet-x{min-width:44px;min-height:44px;border:0;background:transparent;color:#fff;font:400 28px/1 var(--text);cursor:pointer;border-radius:6px}
-.sheet-body{display:flex;flex-direction:column;gap:30px;padding:22px 16px 32px}
-
+.deck-tabs{display:flex;gap:0;margin:0 0 12px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--s1);width:fit-content;max-width:100%}
+.deck-tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--dim);cursor:pointer;font:700 var(--fs-label)/1 var(--text);letter-spacing:var(--tr-label);text-transform:uppercase}
+.deck-tabs button[aria-selected=true]{background:var(--hi);color:#06121a}
+.deck-tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.deck-panel{animation:deckin .22s cubic-bezier(.22,1,.36,1)}
+@keyframes deckin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.deck-panel{animation:none}}
+.league{background:color-mix(in oklab,var(--navy) 92%,#000);border:1px solid var(--line);border-radius:8px;padding:20px 16px 22px;display:grid;gap:30px}
 .page{gap:28px;padding-top:24px}
 .plate-list li{padding:14px 0}
 .arsenal ol{grid-template-columns:1fr 1fr;gap:8px}
@@ -209,18 +205,25 @@ h2.headline{font:800 var(--fs-headline)/1.02 var(--disp);letter-spacing:.003em;c
 .sec{scroll-margin-top:56px}
 @media(min-width:700px){
  .wrap{padding:0 28px}
- .jump{margin:16px 0 0;padding:0}
- .mast{padding-top:20px}
+  .mast{padding-top:20px}
  h2.headline{margin-top:30px}
  .page{gap:44px;padding-top:30px}
  .sec.score{grid-template-columns:auto 1fr;gap:10px 56px;padding:26px 32px 20px}
  .sec.score .score-meta{font-size:16px}
- .sheet{width:min(560px,calc(100vw - 32px));height:auto;max-height:86vh;margin:auto;border-radius:10px}
+}
+@media(min-width:1000px){
+ /* innings begin exactly where the opponent column begins */
+ .sec.score{grid-template-columns:320px minmax(0,1fr)}
+ .ls{margin-left:-4px}
+ .ls thead th:first-child,.ls th[scope=row]{width:378px}
 }
 @media(min-width:900px){
  .wrap{max-width:1180px}
+ .league{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;padding:26px 32px 30px}
+ .league .standings{grid-row:1/3}
  /* sections stack; inside them, two columns where the content earns it */
- .recap .prose{max-width:none;columns:2;column-gap:56px}
+ .recap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+ .recap .prose{font-size:19px;line-height:1.6}
  .plate-list{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
  .plate-list li:nth-child(2){border-top:0;padding-top:0}
  .pitch-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
@@ -230,31 +233,58 @@ h2.headline{font:800 var(--fs-headline)/1.02 var(--disp);letter-spacing:.003em;c
  .stat-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start;padding:26px 30px 30px}
  .stat-head{grid-column:1;grid-row:1}.stat-val{grid-column:1;grid-row:2/4}
  .stat-def{grid-column:2;grid-row:1}.aside{grid-column:2;grid-row:2;margin:14px 0 0}.stat-today{grid-column:2;grid-row:3;margin-top:14px}
- .otd-box{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-items:start}
+ .otd-box{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:start}
  .otd-date,.otd-box h3{grid-column:1}.otd-box p{grid-column:2;grid-row:1/3;font-size:var(--fs-body)}
 }
+
+/* ── At the Plate: batting-order table ── */
+.lu{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.lu thead th{font:700 var(--fs-label)/1 var(--text);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--dim);text-align:right;padding:0 6px 8px}
+.lu th.pl,.lu td.pl{text-align:left}
+.lu tbody th,.lu tbody td{padding:11px 6px;border-top:1px solid var(--line);text-align:right;font:700 20px/1 var(--disp);color:var(--tx);vertical-align:middle}
+.lu tbody td.z{color:var(--dim);font-weight:600}
+.lu .no{width:26px;text-align:left!important;font:700 var(--fs-micro)/1 var(--text)!important;color:var(--dim)!important;padding-left:2px!important}
+.lu td.pl{font:700 var(--fs-title)/1.2 var(--text);color:#fff}
+.lu td.pl small{font:700 var(--fs-label) var(--text);letter-spacing:var(--tr-label);color:var(--hi);margin-left:8px;text-transform:uppercase}
+.lu tr.star>*{background:var(--s1)}.lu tr.star>*:first-child{border-radius:6px 0 0 6px}.lu tr.star>*:last-child{border-radius:0 6px 6px 0}
+.lu tr.nr td{padding:0 10px 12px 30px;border-top:0;background:var(--s1);border-radius:0 0 6px 6px;text-align:left;font:italic 400 var(--fs-meta)/1.45 var(--text);color:var(--dim)}
+.lu tr.has-nr>*:first-child{border-radius:6px 0 0 0!important}.lu tr.has-nr>*:last-child{border-radius:0 6px 0 0!important}
+.lu .nt{display:none;text-align:left!important;font:italic 400 var(--fs-meta)/1.45 var(--text)!important;color:var(--dim)!important}
+.lu-key{margin-top:12px;display:flex;gap:8px;align-items:center;font-size:var(--fs-micro);line-height:1.4;color:var(--dim)}.lu-key i{flex:none;width:18px;height:12px;border-radius:3px;background:var(--s1);border:1px solid var(--line)}
+@media(min-width:900px){
+   .lu.wide .nt{display:table-cell}
+ .lu tr.nr{display:none}
+ .lu tr.has-nr>*:first-child{border-radius:6px 0 0 6px!important}.lu tr.has-nr>*:last-child{border-radius:0 6px 6px 0!important}
+ .lu.wide tbody th,.lu.wide tbody td{padding:13px 10px}
+  }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script type="module">
 import { boot } from './lib.js';
-await boot({ id: 'b', assemble: (m, C) => `
+
+// ── At the Plate ──
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Standout rule: a home run, 2+ RBI, 3+ hits, or a run plus an RBI. Ranked by hits + 2·HR + RBI + runs, capped at three.
+const standouts = m => m.lineup.filter(p => p.hr >= 1 || p.rbi >= 2 || p.h >= 3 || (p.r >= 1 && p.rbi >= 1))
+  .map((p, i) => ({ p, i, s: p.h + 2 * p.hr + p.rbi + p.r })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map(x => x.p.name);
+const table = (m, wide) => { const names = new Set(standouts(m)); const note = n => names.has(n) ? (m.offense.find(p => p.name === n)?.note ?? '') : '';
+  return `<table class="lu${wide ? ' wide' : ''}"><caption class="sr">Batting order</caption><thead><tr><th class="no" scope="col"><span class="sr">Order</span></th><th class="pl" scope="col"><span class="sr">Player</span></th><th scope="col">AB</th><th scope="col">R</th><th scope="col">H</th><th scope="col">RBI</th><th scope="col">HR</th>${wide ? '<th class="pl" scope="col"><span class="sr">Note</span></th>' : ''}</tr></thead><tbody>${m.lineup.map(p => `<tr class="${names.has(p.name) ? 'star' : ''}${note(p.name) ? ' has-nr' : ''}"><td class="no">${p.order}</td><td class="pl">${esc(p.name)}<small>${esc(p.pos)}</small></td>${[p.ab, p.r, p.h, p.rbi, p.hr].map(v => `<td class="${v ? '' : 'z'}">${v}</td>`).join('')}${wide ? `<td class="nt">${esc(note(p.name))}</td>` : ''}</tr>${note(p.name) ? `<tr class="nr"><td colspan="7">${esc(note(p.name))}</td></tr>` : ''}`).join('')}</tbody></table><p class="lu-key"><i></i>Shaded: a home run, 2+ RBI, 3+ hits, or a run and an RBI. Up to three a night.</p>`; };
+const plateHtml = (m, C) => C.sec('plate', 'At the Plate', table(m, true));
+
+await boot({ id: 'b', assemble: (m, C) => { return `
 <div class="bug" aria-hidden="true"><div class="wrap"><span>${m.abbr}<b>${m.g.mScore}</b></span><span class="fin">Final</span><span>${m.g.oppAbbr}<b>${m.g.oScore}</b></span></div></div>
 <div class="wrap">
   <header class="mast"><h1 class="brand">${m.team.brandTitle}</h1>
-    <div class="mast-end"><button class="league-btn" type="button" data-open-league aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8"/></svg>Standings &amp; odds</button><div class="mast-meta"><span class="ed">${m.team.edition}</span><span class="date">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</span></div></div></header>
+    <div class="mast-meta"><span class="ed">${m.team.edition}</span><span class="date">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</span></div></header>
   <h2 class="headline">${m.headline}</h2>
-  <nav class="jump" aria-label="Jump to section"><a href="#s-recap">Recap</a><a href="#s-plate">Plate</a><a href="#s-pitching">Pitching</a><a href="#s-stat">Stat</a><button type="button" class="primary" data-open-league>Standings</button></nav>
-  <main class="page">${C.score(m)}${C.recap(m)}${C.plate(m)}${C.pitching(m)}${C.highlights(m)}${C.stat(m)}${C.otd(m)}</main>
-  <dialog class="sheet" id="league" aria-labelledby="league-t"><div class="sheet-bar"><h2 id="league-t">League</h2><button class="sheet-x" type="button" data-close-league aria-label="Close">×</button></div><div class="sheet-body">${C.standings(m)}${C.next(m)}${C.odds(m)}</div></dialog>
-</div>` });
-const dlg = document.getElementById('league');
-document.querySelectorAll('[data-open-league]').forEach(el => el.addEventListener('click', () => dlg.showModal()));
-dlg.querySelector('[data-close-league]').addEventListener('click', () => dlg.close());
-dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  <main class="page"><div class="deck"><div class="deck-tabs" role="tablist" aria-label="Game or league view"><button role="tab" id="tab-game" aria-controls="pnl-game" aria-selected="true">Final &amp; box</button><button role="tab" id="tab-league" aria-controls="pnl-league" aria-selected="false" tabindex="-1">Standings &amp; odds</button></div>
+    <div id="pnl-game" class="deck-panel" role="tabpanel" aria-labelledby="tab-game">${C.score(m)}</div>
+    <div id="pnl-league" class="deck-panel league" role="tabpanel" aria-labelledby="tab-league" hidden>${C.standings(m)}${C.next(m)}${C.odds(m)}</div></div>${C.recap(m, C.highlights(m, true))}${plateHtml(m, C)}${C.pitching(m)}${C.stat(m)}${C.otd(m)}</main>
+</div>`; } });
 // Pin the score once the board has scrolled out of view.
-const bug = document.querySelector('.bug'), board = document.querySelector('.sec.score');
+const bug = document.querySelector('.bug'), board = document.querySelector('.deck');
 new IntersectionObserver(([e]) => bug.classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(board);
 </script>
 </body>
