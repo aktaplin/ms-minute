@@ -435,7 +435,16 @@ async function generateDailyReport(teamConfig = mlb.TEAM_CONFIGS[mlb.DEFAULT_TEA
     : `lost ${lastGame.teamScore}–${lastGame.opponentScore}`;
   const teamShort = teamName.split(' ').pop();
 
-  const batterLines = boxScore.offense
+  // Notes cover the top performers AND the night's standouts (the lineup table
+  // shades those rows and prints a note beside each), so a shaded hitter always
+  // has a note even when the performer ranking and the standout rule disagree.
+  const offenseNames = new Set(boxScore.offense.map(b => b.name));
+  const noteHitters = [
+    ...boxScore.offense,
+    ...(boxScore.lineup ?? []).filter(b => b.standout && !offenseNames.has(b.name)),
+  ];
+
+  const batterLines = noteHitters
     .map(b =>
       `${b.name} (${b.position}): ${b.hits}/${b.atBats}, ${_hrAnnotation(b, hrMap)}, ${b.rbi} RBI, ${b.runs} R` +
       ` | season: avg ${b.avg}, OBP ${b.obp}, SLG ${b.slg}, OPS ${b.ops}`
@@ -549,7 +558,7 @@ async function generateDailyReport(teamConfig = mlb.TEAM_CONFIGS[mlb.DEFAULT_TEA
   const gameFallbacks = {
     narrative: `<em>${teamName}</em> ${result} against the ${lastGame.opponentName} at ${lastGame.venue}.`,
     headline: `${teamShort} ${lastGame.win ? 'top' : 'fall to'} ${opponentShort} ${lastGame.teamScore}–${lastGame.opponentScore}`,
-    notes: boxScore.offense.map(b => ({ name: b.name, note: '' })),
+    notes: noteHitters.map(b => ({ name: b.name, note: '' })),
   };
 
   console.log('[generate] Running Claude + YouTube in parallel (with fact-check)...');

@@ -1,5 +1,7 @@
 'use strict';
 
+const { pickStandouts } = require('./standouts');
+
 const MLB_BASE = 'https://statsapi.mlb.com';
 
 const TEAM_CONFIGS = {
@@ -162,7 +164,8 @@ async function getLastGame(teamId) {
   };
 }
 
-// Top offensive performers + starting pitcher for a given game
+// Top offensive performers (`offense`), the full batting order (`lineup`, with the
+// night's standouts flagged) and the pitchers for a given game
 async function getBoxScore(gamePk, teamId) {
   const data = await _mlbFetch(`/api/v1/game/${gamePk}/boxscore`);
 
@@ -190,6 +193,35 @@ async function getBoxScore(gamePk, teamId) {
     .slice(0, 4)
     .map(({ _score, ...rest }) => rest);
 
+  // Everyone who took a turn, in batting order — the full box score. `battingOrder`
+  // is a three-digit string: the first digit is the spot (1–9) and a non-zero tail
+  // marks a substitute ("100" starts the game in spot 1, "101" replaced him).
+  const lineup = Object.values(teamData.players)
+    .filter(p => p.battingOrder && p.stats?.batting)
+    .sort((a, b) => Number(a.battingOrder) - Number(b.battingOrder))
+    .map(p => {
+      const bat = p.stats.batting;
+      return {
+        order: Math.floor(Number(p.battingOrder) / 100),
+        sub: Number(p.battingOrder) % 100 !== 0,
+        name: p.person.fullName,
+        position: p.position?.abbreviation ?? '',
+        atBats: bat.atBats ?? 0,
+        runs: bat.runs ?? 0,
+        hits: bat.hits ?? 0,
+        homeRuns: bat.homeRuns ?? 0,
+        rbi: bat.rbi ?? 0,
+        walks: bat.baseOnBalls ?? 0,
+        strikeOuts: bat.strikeOuts ?? 0,
+        avg: p.seasonStats?.batting?.avg ?? '.---',
+        obp: p.seasonStats?.batting?.obp ?? '.---',
+        slg: p.seasonStats?.batting?.slg ?? '.---',
+        ops: p.seasonStats?.batting?.ops ?? '.---',
+      };
+    });
+  const standoutNames = new Set(pickStandouts(lineup));
+  for (const b of lineup) b.standout = standoutNames.has(b.name);
+
   const pitcherIds = teamData.pitchers ?? [];
   const toPitcher = (p) => ({
     id: p.person.id,
@@ -213,7 +245,7 @@ async function getBoxScore(gamePk, teamId) {
     .filter(Boolean)
     .map(toPitcher);
 
-  return { offense: batters, startingPitcher, relievers };
+  return { offense: batters, lineup, startingPitcher, relievers };
 }
 
 // Next scheduled regular-season game for the given team (not yet started)
